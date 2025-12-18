@@ -1,0 +1,131 @@
+You are an expert WordPress web developer and UI/UX designer specializing in corporate and AgriTech brand websites.
+
+Task:
+Redevelop the existing website "https://ramcides.com" into a modern, mobile-responsive, and high-performance WordPress website that meets international standards and benchmarks against leading competitors including Coromandel, Rallis, Biostadt, Tagros, Dhanuka, Crystal Crop Protection, and Tropical Agro.
+
+Primary Goals:
+1. Showcase Ramcides CropScience Pvt. Ltd. as a 50-year legacy brand built on innovation, science, and global trust.
+2. Create a professional, visually rich, and content-driven experience aligned with global agricultural brands.
+3. Optimize for speed, SEO, and accessibility (Core Web Vitals and WCAG 2.1 standards).
+4. Make it easy for both customers (farmers and B2B partners) to find products and learn about services.
+5. Enable easy future scalability and content management through WordPress backend.
+
+---
+
+### SITE STRUCTURE & CONTENT PLAN
+
+**1. Home Page**
+- Hero banner: “50 Years of Scientific Innovation” with video or motion background.
+- Key stats (50 years, 60+ partners, 5000+ dealers, 5 patents, 70 brands).
+- Core segments (Crop Solutions, Innovation, Sustainability, Partner with Us).
+- Quick Links to “Product Finder” and “About Company”.
+
+**2. About Us**
+- Company Overview (Golden Jubilee theme).
+- Timeline / Milestones interactive section.
+- Leadership team with photos and bios.
+- Vision, Mission, Values (refined to emphasize sustainable prosperity and innovation).
+
+**3. Products & Solutions**
+- Product Finder with filters by: Product Type, Crop Type, Brand Name.
+- Categories: Insecticides, Herbicides, Fungicides, PGRs, Water-Soluble Fertilizers, Biofertilizers.
+- Each product page: details, usage guide, safety info, downloadable brochures, and related crop solutions.
+
+**4. R&D and Innovation**
+- Highlight R&D centers, patents, and scientific breakthroughs.
+- Showcase collaborations and technology partnerships.
+- Feature “Innovation Stories” or short case studies.
+
+**5. Services**
+- Technical Advisory and Crop Solutions programs.
+- Soil health services or training initiatives.
+- If applicable, document Contract Manufacturing capabilities with inquiry form.
+
+**6. Sustainability**
+- Outline ESG commitments (responsible farming, resource optimization).
+- Highlight CSR initiatives and community impact.
+- Metrics or annual sustainability highlights.
+
+**7. Investor & Corporate Governance**
+- Board of Directors and governance practices.
+- Financial highlights and downloadable annual reports.
+- Press releases and official updates.
+
+**8. News & Insights**
+- Dynamic blog or newsroom for:
+  - Product launches
+  - Industry insights
+  - Press releases & media coverage
+- Optional "Farmer Education Corner" for practical farming knowledge.
+
+**9. Careers**
+- “Life at Ramcides” section with employee stories (modeled after Coromandel’s approach).
+- Company culture, open positions (integrated with WP Job Manager or similar plugin).
+- Why work at Ramcides: values, innovation, growth.
+
+**10. Global Presence**
+- Interactive map with 60+ partners and dealer networks.
+- Highlight international markets served and export footprint.
+
+**11. Contact**
+- Multi-tier contact options: dealer inquiry, B2B collaboration, career application, and general contact.
+- Google Maps integration and branch office list.
+
+---
+
+### DESIGN & TECHNOLOGY REQUIREMENTS
+
+**Design**
+- Modern, clean visual design inspired by Coromandel and Biostadt.
+- Color palette: draw from existing Ramcides green, gold, and neutral agricultural tones.
+- Use large, high-quality visuals with minimal text clutter.
+- Consistent iconography and subtle animation for data visualization.
+
+**Performance**
+- Lighthouse score >90 for Performance and SEO.
+- Optimized images via lazy loading and CDN.
+- Fast page load (<2 seconds).
+
+**Plugins / Integrations**
+- Elementor Pro or Gutenberg for page building.
+- Yoast SEO or RankMath for SEO optimization.
+- WPML for multilingual support (optional future expansion).
+- WP Rocket or LiteSpeed Cache for performance.
+- Contact Form 7 / WPForms for inquiry management.
+- Blog search & categorization for easy discovery.
+- Integration-ready for CRM (e.g., HubSpot or Zoho).
+
+---
+
+### DEVELOPMENT & DEPLOYMENT
+
+- Technology stack: WordPress (latest version, PHP 8.x).
+- Host with high availability (e.g., AWS, Bluehost WP Pro).
+- Ensure HTTPS security and proper sitemap/robots.txt configuration.
+- Implement schema markup for products and organization details.
+- Responsive design validated across desktop, tablet, and mobile.
+
+---
+
+### TONE & CONTENT STYLE
+
+- Professional yet approachable.
+- Farmer- and partner-centric voice: emphasizes trust, science, and growth.
+- Maintain consistent messaging around “Scientific Solutions, Sustainable Growth”.
+- Use content storytelling (innovation → farmer prosperity).
+
+---
+
+### DELIVERABLES
+
+- Fully developed and deployed WordPress site.
+- Editable content templates for Products, News, and Blogs.
+- SEO-optimized pages and metadata.
+- Brand guideline document (colors, fonts, icons).
+
+---
+
+### OPTIONAL ADVANCEMENTS
+- Integrate AI-powered product search (Chatbot-style “Ask Ramcides”).
+- Micro animations or data visualization for showing growth, global reach.
+- Progressively enhance with headless WordPress + React frontend later.
