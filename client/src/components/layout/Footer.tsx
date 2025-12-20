@@ -10,7 +10,7 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <div className="mb-6">
-              <img src={logoImg} alt="Ramcides CropScience" className="h-16 w-auto object-contain" />
+              <img src={logoImg} alt="Ramcides CropScience" className="h-24 w-auto object-contain" />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Empowering farmers with 50 years of scientific innovation. We provide sustainable crop solutions for a better tomorrow.

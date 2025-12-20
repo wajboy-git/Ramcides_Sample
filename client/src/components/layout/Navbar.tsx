@@ -22,10 +22,10 @@ export function Navbar() {
   return (
     <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-24">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
-            <img src={logoImg} alt="Ramcides CropScience" className="h-14 w-auto object-contain" />
+            <img src={logoImg} alt="Ramcides CropScience" className="h-20 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -59,7 +59,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden absolute top-20 left-0 w-full bg-white border-b border-gray-100 shadow-lg animate-in slide-in-from-top-5">
+        <div className="lg:hidden absolute top-24 left-0 w-full bg-white border-b border-gray-100 shadow-lg animate-in slide-in-from-top-5">
           <div className="flex flex-col p-4 gap-4">
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href} className="text-lg font-medium text-foreground hover:text-primary py-2 border-b border-dashed border-gray-100 cursor-pointer" onClick={() => setIsOpen(false)}>

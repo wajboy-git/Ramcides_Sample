@@ -6,6 +6,7 @@ import heroBg from "@assets/generated_images/lush_green_agricultural_fields_unde
 import labImg from "@assets/generated_images/modern_agricultural_research_laboratory.png";
 import farmerImg from "@assets/generated_images/happy_farmer_in_field_with_technology.png";
 import sustainImg from "@assets/generated_images/sustainable_farming_close_up.png";
+import jubileeLogo from "@assets/image_1766248664304.png";
 
 const carouselImages = [
   { src: heroBg, title: "Flourishing Agriculture" },
@@ -100,6 +101,22 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* 50 Years Emblem - Bottom Right */}
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ duration: 1, delay: 0.4 }}
+        className="absolute right-4 bottom-16 md:right-8 md:bottom-20 z-10 hidden md:block"
+      >
+        <div className="relative w-32 h-32 md:w-40 md:h-40 drop-shadow-2xl">
+          <img 
+            src={jubileeLogo} 
+            alt="50 Years Golden Jubilee" 
+            className="w-full h-full object-contain"
+          />
+        </div>
+      </motion.div>
 
       {/* Carousel Controls - Left Arrow */}
       <button
