@@ -10,10 +10,11 @@ export function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
+    { name: "Corporate Info", href: "/corporate" },
     { name: "Products", href: "/products" },
     { name: "R&D", href: "/research" },
     { name: "Sustainability", href: "/sustainability" },
-    { name: "Careers", href: "/careers" },
+    { name: "Media", href: "/media" },
     { name: "Contact", href: "/contact" },
   ];
 
