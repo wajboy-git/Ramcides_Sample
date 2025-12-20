@@ -1,6 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
 import { Hero } from "@/components/home/Hero";
-import { ImageCarousel } from "@/components/home/ImageCarousel";
 import { StatsSection } from "@/components/home/StatsSection";
 import { ProductCategoryGrid } from "@/components/home/ProductCategoryGrid";
 import { InnovationSection } from "@/components/home/InnovationSection";
@@ -9,7 +8,6 @@ export default function Home() {
   return (
     <Layout>
       <Hero />
-      <ImageCarousel />
       <StatsSection />
       <ProductCategoryGrid />
       <InnovationSection />

@@ -1,13 +1,71 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import heroBg from "@assets/generated_images/lush_green_agricultural_fields_under_golden_sunlight.png";
+import labImg from "@assets/generated_images/modern_agricultural_research_laboratory.png";
+import farmerImg from "@assets/generated_images/happy_farmer_in_field_with_technology.png";
+import sustainImg from "@assets/generated_images/sustainable_farming_close_up.png";
+
+const carouselImages = [
+  { src: heroBg, title: "Flourishing Agriculture" },
+  { src: labImg, title: "Scientific Innovation" },
+  { src: farmerImg, title: "Farmer Empowerment" },
+  { src: sustainImg, title: "Sustainable Farming" },
+];
 
 export function Hero() {
-  return (
-    <div className="relative h-[45vh] md:h-[50vh] w-full overflow-hidden bg-gradient-to-r from-gray-900 via-primary/10 to-emerald-900">
-      {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
 
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % carouselImages.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [autoplay]);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % carouselImages.length);
+    setAutoplay(false);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
+    setAutoplay(false);
+  };
+
+  const goToSlide = (index: number) => {
+    setCurrentIndex(index);
+    setAutoplay(false);
+  };
+
+  return (
+    <div className="relative h-[60vh] md:h-[70vh] w-full overflow-hidden">
+      {/* Carousel Background */}
+      <div className="absolute inset-0">
+        {carouselImages.map((item, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: idx === currentIndex ? 1 : 0 }}
+            transition={{ duration: 0.8 }}
+            className="absolute inset-0"
+          >
+            <img 
+              src={item.src} 
+              alt={item.title}
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+        ))}
+
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
+      </div>
+
+      {/* Content */}
       <div className="container relative mx-auto h-full px-4 md:px-6 flex items-center">
         <div className="max-w-2xl text-white">
           <motion.div
@@ -21,12 +79,12 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="font-heading font-bold text-4xl md:text-5xl leading-tight mb-4">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl leading-tight mb-4">
               Five Decades of <br />
               <span className="text-accent italic font-display">Farmer's Trust</span>
             </h1>
 
-            <p className="text-base md:text-lg text-gray-200 mb-6 max-w-lg leading-relaxed font-light">
+            <p className="text-base md:text-lg text-gray-200 mb-8 max-w-lg leading-relaxed font-light">
               Empowering global agriculture with research-backed crop solutions.
             </p>
 
@@ -41,6 +99,37 @@ export function Hero() {
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Carousel Controls - Left Arrow */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full text-white transition-all"
+      >
+        <ChevronLeft size={24} />
+      </button>
+
+      {/* Carousel Controls - Right Arrow */}
+      <button
+        onClick={nextSlide}
+        className="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full text-white transition-all"
+      >
+        <ChevronRight size={24} />
+      </button>
+
+      {/* Dots Navigation */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        {carouselImages.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => goToSlide(idx)}
+            className={`h-2 rounded-full transition-all ${
+              idx === currentIndex
+                ? "bg-accent w-8"
+                : "bg-white/40 w-2 hover:bg-white/60"
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
