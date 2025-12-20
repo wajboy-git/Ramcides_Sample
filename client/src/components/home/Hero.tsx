@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import logo from "@assets/image_1766248664304.png";
 
 export function Hero() {
   return (
@@ -9,7 +8,7 @@ export function Hero() {
       {/* Subtle gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
 
-      <div className="container relative mx-auto h-full px-4 md:px-6 flex items-center justify-between">
+      <div className="container relative mx-auto h-full px-4 md:px-6 flex items-center">
         <div className="max-w-2xl text-white">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -42,22 +41,6 @@ export function Hero() {
             </div>
           </motion.div>
         </div>
-
-        {/* Logos */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="hidden lg:block absolute right-4 md:right-12 h-full"
-        >
-          <div className="relative w-96 h-full flex items-center justify-center">
-            <img 
-              src={logo} 
-              alt="Ramcides Golden Jubilee & AllWin" 
-              className="w-full h-auto object-contain drop-shadow-2xl"
-            />
-          </div>
-        </motion.div>
       </div>
     </div>
   );
