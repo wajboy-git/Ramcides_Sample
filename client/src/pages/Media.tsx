@@ -1,8 +1,9 @@
 import { Layout } from "@/components/layout/Layout";
 import { motion } from "framer-motion";
-import { Download, ExternalLink, Calendar, Tag } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Calendar, Tag, Quote, Image as ImageIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const pressReleases = [
   {
@@ -36,25 +37,64 @@ const pressReleases = [
   },
 ];
 
-const mediaKits = [
+const testimonials = [
   {
-    title: "2024 Annual Brand Guide",
-    description: "Official brand guidelines, logos, and company information",
-    downloadCount: 234,
+    id: 1,
+    name: "Rajesh Kumar",
+    location: "Tamil Nadu",
+    crop: "Cotton",
+    testimonial: "Ramcides products have transformed my cotton yield. Using their insecticides reduced pest damage by 40% and improved my income significantly.",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop"
   },
   {
-    title: "Product Photography Pack",
-    description: "High-resolution images of all product lines for media use",
-    downloadCount: 156,
+    id: 2,
+    name: "Priya Sharma",
+    location: "Punjab",
+    crop: "Wheat & Pulses",
+    testimonial: "The quality of Ramcides herbicides is unmatched. My field management is easier and my crops are healthier than ever before.",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400&auto=format&fit=crop"
   },
   {
-    title: "Executive Bios & Photos",
-    description: "Leadership team biographies and professional photographs",
-    downloadCount: 89,
+    id: 3,
+    name: "Arun Patel",
+    location: "Gujarat",
+    crop: "Groundnut",
+    testimonial: "Ramcides' bio-fertilizers have improved my soil health dramatically. Better microbial activity means better crop productivity.",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop"
   },
 ];
 
+const celebrations = [
+  {
+    id: 1,
+    title: "50 Years Golden Jubilee Celebration",
+    date: "March 2024",
+    description: "Celebrating five decades of innovation and trust with our farmers, partners, and employees across India.",
+    highlight: true
+  },
+  {
+    id: 2,
+    title: "World Environment Day Plantation Drive",
+    date: "June 2024",
+    description: "10,000 saplings planted across farming communities to promote environmental sustainability and green agriculture."
+  },
+  {
+    id: 3,
+    title: "Farmer Appreciation Program",
+    date: "December 2024",
+    description: "Recognition program honoring 100+ progressive farmers who have adopted sustainable practices and achieved outstanding results."
+  },
+  {
+    id: 4,
+    title: "Innovation Summit 2024",
+    date: "August 2024",
+    description: "Annual gathering of agronomists, researchers, and farming partners to discuss latest trends in crop protection and nutrition."
+  }
+];
+
 export default function Media() {
+  const [activeTab, setActiveTab] = useState("press");
+
   return (
     <Layout>
       {/* Header */}
@@ -62,111 +102,168 @@ export default function Media() {
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">Media Center</h1>
           <p className="text-emerald-100 max-w-2xl mx-auto">
-            Latest news, press releases, and media resources from Ramcides CropScience.
+            Latest news, press releases, customer success stories, and company celebrations from Ramcides CropScience.
           </p>
         </div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 py-16">
         
-        {/* Media Kits */}
-        <section className="mb-20">
-          <h2 className="font-heading font-bold text-3xl text-gray-900 mb-4">Media Kits</h2>
-          <p className="text-gray-600 mb-10">Download our official media resources for press and marketing use.</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mediaKits.map((kit, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all group"
-              >
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all">
-                  <Download size={24} className="text-primary group-hover:text-white" />
-                </div>
-                <h3 className="font-bold text-lg text-gray-900 mb-2">{kit.title}</h3>
-                <p className="text-gray-600 text-sm mb-4">{kit.description}</p>
-                <Button variant="outline" size="sm" className="w-full border-primary text-primary hover:bg-primary hover:text-white">
-                  Download
-                </Button>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {/* Tab Navigation */}
+        <div className="flex flex-wrap gap-2 mb-12 border-b border-gray-200">
+          {[
+            { id: "press", label: "Press Releases" },
+            { id: "speak", label: "Customer Speak" },
+            { id: "celebrations", label: "Celebrations" }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-6 py-3 font-semibold text-sm transition-all border-b-2 ${
+                activeTab === tab.id
+                  ? "text-primary border-primary"
+                  : "text-gray-600 border-transparent hover:text-gray-900"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
-        {/* Press Releases */}
-        <section>
-          <h2 className="font-heading font-bold text-3xl text-gray-900 mb-4">Press Releases</h2>
-          <p className="text-gray-600 mb-10">Stay updated with our latest announcements and news.</p>
-          
-          <div className="space-y-6">
-            {pressReleases.map((release, idx) => (
-              <motion.div
-                key={release.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 hover:shadow-lg transition-all group cursor-pointer"
-              >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-3">
-                      <Badge className="bg-accent/20 text-accent border-0 font-semibold">
-                        {release.category}
-                      </Badge>
-                      <span className="text-sm text-gray-500 flex items-center gap-1">
-                        <Calendar size={14} />
-                        {release.date}
-                      </span>
+        {/* Press Releases Tab */}
+        {activeTab === "press" && (
+          <motion.section
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Latest Press Releases</h2>
+            <div className="space-y-6">
+              {pressReleases.map((release, idx) => (
+                <motion.div
+                  key={release.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 hover:shadow-lg transition-all group cursor-pointer"
+                >
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                    <div className="flex-grow">
+                      <div className="flex items-center gap-3 mb-3">
+                        <Badge className="bg-accent/20 text-accent border-0 font-semibold">
+                          {release.category}
+                        </Badge>
+                        <span className="text-sm text-gray-500 flex items-center gap-1">
+                          <Calendar size={14} />
+                          {release.date}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">
+                        {release.title}
+                      </h3>
+                      <p className="text-gray-600 text-sm leading-relaxed">
+                        {release.excerpt}
+                      </p>
                     </div>
-                    <h3 className="font-heading font-bold text-xl text-gray-900 mb-2 group-hover:text-primary transition-colors">
-                      {release.title}
-                    </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {release.excerpt}
-                    </p>
                   </div>
-                  {release.link && (
-                    <div className="md:mt-0 flex-shrink-0">
-                      <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-white">
-                        <a href={release.link}>
-                          Read More
-                          <ExternalLink className="ml-2" size={14} />
-                        </a>
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+        )}
 
-        {/* Contact for Media */}
-        <section className="mt-20 bg-gray-50 rounded-xl p-8 md:p-12 border border-gray-200">
-          <h3 className="font-heading font-bold text-2xl text-gray-900 mb-4">Press Inquiries</h3>
-          <p className="text-gray-600 mb-6">
-            For media inquiries, interview requests, or additional information, please contact our PR team.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-bold text-gray-900 mb-2">Email</h4>
-              <a href="mailto:media@ramcides.com" className="text-primary hover:underline">
-                media@ramcides.com
-              </a>
+        {/* Customer Speak Tab */}
+        {activeTab === "speak" && (
+          <motion.section
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Customer Testimonials</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, idx) => (
+                <motion.div
+                  key={testimonial.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-all"
+                >
+                  <div className="h-48 overflow-hidden bg-gray-100">
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex gap-1 mb-3 text-accent">
+                      {[...Array(5)].map((_, i) => (
+                        <span key={i}>★</span>
+                      ))}
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">
+                      "{testimonial.testimonial}"
+                    </p>
+                    <div className="border-t border-gray-200 pt-4">
+                      <p className="font-semibold text-gray-900 text-sm">{testimonial.name}</p>
+                      <p className="text-xs text-gray-500">
+                        {testimonial.crop} • {testimonial.location}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-            <div>
-              <h4 className="font-bold text-gray-900 mb-2">Phone</h4>
-              <a href="tel:+914412345678" className="text-primary hover:underline">
-                +91 44 1234 5678 (Ext. 202)
-              </a>
+          </motion.section>
+        )}
+
+        {/* Celebrations Tab */}
+        {activeTab === "celebrations" && (
+          <motion.section
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Company Celebrations & Initiatives</h2>
+            <div className="space-y-6">
+              {celebrations.map((event, idx) => (
+                <motion.div
+                  key={event.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className={`border rounded-xl p-6 md:p-8 hover:shadow-lg transition-all ${
+                    event.highlight
+                      ? "bg-gradient-to-r from-accent/10 to-accent/5 border-accent/30"
+                      : "bg-white border-gray-200"
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`p-3 rounded-lg ${event.highlight ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
+                      {event.highlight ? "🎉" : "📅"}
+                    </div>
+                    <div className="flex-grow">
+                      <h3 className={`text-xl font-bold mb-2 ${event.highlight ? "text-accent" : "text-gray-900"}`}>
+                        {event.title}
+                      </h3>
+                      <p className="text-sm text-gray-500 font-semibold mb-3">
+                        <Calendar size={14} className="inline mr-1" />
+                        {event.date}
+                      </p>
+                      <p className="text-gray-600 text-sm leading-relaxed">
+                        {event.description}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-          </div>
-        </section>
+          </motion.section>
+        )}
       </div>
     </Layout>
   );

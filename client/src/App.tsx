@@ -12,6 +12,8 @@ import Contact from "@/pages/Contact";
 import Media from "@/pages/Media";
 import Corporate from "@/pages/Corporate";
 import Events from "@/pages/Events";
+import Research from "@/pages/Research";
+import Sustainability from "@/pages/Sustainability";
 
 function Router() {
   return (
@@ -23,10 +25,8 @@ function Router() {
       <Route path="/media" component={Media} />
       <Route path="/corporate" component={Corporate} />
       <Route path="/events/cac-2026" component={Events} />
-      
-      {/* Fallback routes for other sections to avoid 404s during demo */}
-      <Route path="/research" component={() => <About />} /> 
-      <Route path="/sustainability" component={() => <About />} />
+      <Route path="/research" component={Research} />
+      <Route path="/sustainability" component={Sustainability} />
       
       <Route component={NotFound} />
     </Switch>
