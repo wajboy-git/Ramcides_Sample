@@ -1,7 +1,8 @@
 import { Link, useLocation } from "wouter";
-import { Search, Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import logoImg from "@assets/image_1766249418919.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,18 +24,8 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 cursor-pointer">
-              <div className="bg-primary h-10 w-10 rounded-sm flex items-center justify-center text-white font-bold text-xl">
-                R
-              </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-bold text-xl leading-none text-primary tracking-tight">
-                  RAMCIDES
-                </span>
-                <span className="text-[10px] font-semibold text-accent tracking-widest uppercase">
-                  CropScience Pvt. Ltd.
-                </span>
-              </div>
+          <Link href="/" className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+            <img src={logoImg} alt="Ramcides CropScience" className="h-14 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation */}

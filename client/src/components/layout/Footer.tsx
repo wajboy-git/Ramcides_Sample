@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import logoImg from "@assets/image_1766249418919.png";
 
 export function Footer() {
   return (
@@ -8,18 +9,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Company Info */}
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <div className="bg-white text-primary h-10 w-10 rounded-sm flex items-center justify-center font-bold text-xl">
-                R
-              </div>
-              <div className="flex flex-col">
-                <span className="font-heading font-bold text-xl leading-none text-white tracking-tight">
-                  RAMCIDES
-                </span>
-                <span className="text-[10px] font-semibold text-accent tracking-widest uppercase">
-                  CropScience Pvt. Ltd.
-                </span>
-              </div>
+            <div className="mb-6">
+              <img src={logoImg} alt="Ramcides CropScience" className="h-16 w-auto object-contain" />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Empowering farmers with 50 years of scientific innovation. We provide sustainable crop solutions for a better tomorrow.
@@ -61,7 +52,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/careers" className="text-gray-400 hover:text-accent transition-colors text-sm cursor-pointer">Careers
+                <Link href="/media" className="text-gray-400 hover:text-accent transition-colors text-sm cursor-pointer">Media Center
                 </Link>
               </li>
               <li>
