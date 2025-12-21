@@ -16,7 +16,7 @@ const categories = [
     description: "Selective weed control for healthier yields.",
     icon: Skull,
     color: "bg-amber-50 text-amber-600",
-    image: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1574164556633-6361f3603dea?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "fungicides",
