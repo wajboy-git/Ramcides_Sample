@@ -8,15 +8,15 @@ const categories = [
     description: "Advanced protection against crop-damaging pests.",
     icon: Bug,
     color: "bg-red-50 text-red-600",
-    image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd8b2fa?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "herbicides",
     title: "Herbicides",
     description: "Selective weed control for healthier yields.",
-    icon: Skull, // Using skull metaphorically for killing weeds, or maybe scissors/cut icon
+    icon: Skull,
     color: "bg-amber-50 text-amber-600",
-    image: "https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c18?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad576?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "fungicides",
@@ -30,7 +30,7 @@ const categories = [
     id: "pgr",
     title: "Plant Growth Regulators",
     description: "Boosting growth and maximizing productivity.",
-    icon: Leaf, // Imported Leaf below
+    icon: Droplets,
     color: "bg-green-50 text-green-600",
     image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop"
   },
@@ -40,9 +40,9 @@ import { Leaf } from "lucide-react";
 
 export function ProductCategoryGrid() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-12 bg-white">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-8">
           <div className="max-w-2xl">
             <span className="text-accent font-bold tracking-widest uppercase text-sm mb-2 block">Our Solutions</span>
             <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary leading-tight">
@@ -64,7 +64,7 @@ export function ProductCategoryGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group relative h-[400px] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-500"
+              className="group relative h-[200px] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-500"
             >
               {/* Background Image */}
               <div className="absolute inset-0">
@@ -78,27 +78,27 @@ export function ProductCategoryGrid() {
 
               {/* Content */}
               <div className="absolute inset-0 p-6 flex flex-col justify-end text-white">
-                <div className={`w-12 h-12 rounded-full ${category.color} flex items-center justify-center mb-4 backdrop-blur-sm bg-white/90 group-hover:scale-110 transition-transform`}>
+                <div className={`w-12 h-12 rounded-full ${category.color} flex items-center justify-center mb-3 backdrop-blur-sm bg-white/90 group-hover:scale-110 transition-transform`}>
                   <category.icon size={24} />
                 </div>
                 
-                <h3 className="font-heading font-bold text-2xl mb-2 group-hover:text-accent transition-colors">
+                <h3 className="font-heading font-bold text-lg mb-1 group-hover:text-accent transition-colors">
                   {category.title}
                 </h3>
                 
-                <p className="text-gray-300 text-sm mb-6 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                <p className="text-gray-300 text-xs mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">
                   {category.description}
                 </p>
 
-                <div className="flex items-center text-sm font-semibold text-accent gap-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-200">
-                  Explore <ArrowRight size={16} />
+                <div className="flex items-center text-xs font-semibold text-accent gap-2 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-200">
+                  Explore <ArrowRight size={14} />
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
         
-        <div className="mt-8 text-center md:hidden">
+        <div className="mt-6 text-center md:hidden">
             <button className="inline-flex items-center gap-2 text-primary font-bold hover:text-accent transition-colors group">
                 View All Products 
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />

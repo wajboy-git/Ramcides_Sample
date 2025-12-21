@@ -97,20 +97,20 @@ export default function Media() {
 
   return (
     <Layout>
-      {/* Header */}
-      <div className="bg-primary text-white py-16">
+      {/* Header - Consistent color and reduced height */}
+      <div className="bg-primary text-white py-8">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">Media Center</h1>
-          <p className="text-emerald-100 max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-heading font-bold mb-2">Media Center</h1>
+          <p className="text-emerald-100 max-w-2xl mx-auto text-sm md:text-base">
             Latest news, press releases, customer success stories, and company celebrations from Ramcides CropScience.
           </p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 py-16">
+      <div className="container mx-auto px-4 md:px-6 py-12">
         
         {/* Tab Navigation */}
-        <div className="flex flex-wrap gap-2 mb-12 border-b border-gray-200">
+        <div className="flex flex-wrap gap-2 mb-10 border-b border-gray-200">
           {[
             { id: "press", label: "Press Releases" },
             { id: "speak", label: "Customer Speak" },
@@ -119,7 +119,7 @@ export default function Media() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-6 py-3 font-semibold text-sm transition-all border-b-2 ${
+              className={`px-5 py-2 font-semibold text-sm transition-all border-b-2 ${
                 activeTab === tab.id
                   ? "text-primary border-primary"
                   : "text-gray-600 border-transparent hover:text-gray-900"
@@ -137,8 +137,8 @@ export default function Media() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Latest Press Releases</h2>
-            <div className="space-y-6">
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-8">Latest Press Releases</h2>
+            <div className="space-y-5">
               {pressReleases.map((release, idx) => (
                 <motion.div
                   key={release.id}
@@ -146,23 +146,23 @@ export default function Media() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className="bg-white border border-gray-200 rounded-xl p-6 md:p-8 hover:shadow-lg transition-all group cursor-pointer"
+                  className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all group cursor-pointer"
                 >
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
                     <div className="flex-grow">
-                      <div className="flex items-center gap-3 mb-3">
-                        <Badge className="bg-accent/20 text-accent border-0 font-semibold">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Badge className="bg-accent/20 text-accent border-0 font-semibold text-xs">
                           {release.category}
                         </Badge>
-                        <span className="text-sm text-gray-500 flex items-center gap-1">
-                          <Calendar size={14} />
+                        <span className="text-xs text-gray-500 flex items-center gap-1">
+                          <Calendar size={12} />
                           {release.date}
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">
+                      <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">
                         {release.title}
                       </h3>
-                      <p className="text-gray-600 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-xs leading-relaxed">
                         {release.excerpt}
                       </p>
                     </div>
@@ -180,8 +180,8 @@ export default function Media() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Customer Testimonials</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-8">Customer Testimonials</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {testimonials.map((testimonial, idx) => (
                 <motion.div
                   key={testimonial.id}
@@ -191,24 +191,24 @@ export default function Media() {
                   transition={{ delay: idx * 0.1 }}
                   className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-all"
                 >
-                  <div className="h-48 overflow-hidden bg-gray-100">
+                  <div className="h-40 overflow-hidden bg-gray-100">
                     <img 
                       src={testimonial.image} 
                       alt={testimonial.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
-                    <div className="flex gap-1 mb-3 text-accent">
+                  <div className="p-5">
+                    <div className="flex gap-0.5 mb-2 text-accent text-sm">
                       {[...Array(5)].map((_, i) => (
                         <span key={i}>★</span>
                       ))}
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">
+                    <p className="text-gray-600 text-xs leading-relaxed mb-3 italic">
                       "{testimonial.testimonial}"
                     </p>
-                    <div className="border-t border-gray-200 pt-4">
-                      <p className="font-semibold text-gray-900 text-sm">{testimonial.name}</p>
+                    <div className="border-t border-gray-200 pt-3">
+                      <p className="font-semibold text-gray-900 text-xs">{testimonial.name}</p>
                       <p className="text-xs text-gray-500">
                         {testimonial.crop} • {testimonial.location}
                       </p>
@@ -227,8 +227,8 @@ export default function Media() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-10">Company Celebrations & Initiatives</h2>
-            <div className="space-y-6">
+            <h2 className="font-heading font-bold text-2xl text-gray-900 mb-8">Company Celebrations & Initiatives</h2>
+            <div className="space-y-5">
               {celebrations.map((event, idx) => (
                 <motion.div
                   key={event.id}
@@ -236,25 +236,25 @@ export default function Media() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
-                  className={`border rounded-xl p-6 md:p-8 hover:shadow-lg transition-all ${
+                  className={`border rounded-xl p-5 hover:shadow-lg transition-all ${
                     event.highlight
                       ? "bg-gradient-to-r from-accent/10 to-accent/5 border-accent/30"
                       : "bg-white border-gray-200"
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-lg ${event.highlight ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
+                  <div className="flex items-start gap-3">
+                    <div className={`p-2.5 rounded-lg text-lg ${event.highlight ? "bg-accent text-white" : "bg-primary/10 text-primary"}`}>
                       {event.highlight ? "🎉" : "📅"}
                     </div>
                     <div className="flex-grow">
-                      <h3 className={`text-xl font-bold mb-2 ${event.highlight ? "text-accent" : "text-gray-900"}`}>
+                      <h3 className={`text-lg font-bold mb-1 ${event.highlight ? "text-accent" : "text-gray-900"}`}>
                         {event.title}
                       </h3>
-                      <p className="text-sm text-gray-500 font-semibold mb-3">
-                        <Calendar size={14} className="inline mr-1" />
+                      <p className="text-xs text-gray-500 font-semibold mb-2">
+                        <Calendar size={12} className="inline mr-1" />
                         {event.date}
                       </p>
-                      <p className="text-gray-600 text-sm leading-relaxed">
+                      <p className="text-gray-600 text-xs leading-relaxed">
                         {event.description}
                       </p>
                     </div>
