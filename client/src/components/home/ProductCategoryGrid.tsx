@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sprout, Bug, Skull, Droplets } from "lucide-react";
+import herbicideImg from "@assets/stock_images/herbicide_weed_contr_dbe5c8ae.jpg";
 
 const categories = [
   {
@@ -16,7 +17,7 @@ const categories = [
     description: "Selective weed control for healthier yields.",
     icon: Skull,
     color: "bg-amber-50 text-amber-600",
-    image: "https://images.unsplash.com/photo-1574164556633-6361f3603dea?q=80&w=2070&auto=format&fit=crop"
+    image: herbicideImg
   },
   {
     id: "fungicides",
