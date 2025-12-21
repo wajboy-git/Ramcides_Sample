@@ -8,7 +8,7 @@ const categories = [
     description: "Advanced protection against crop-damaging pests.",
     icon: Bug,
     color: "bg-red-50 text-red-600",
-    image: "https://images.unsplash.com/photo-1599599810694-b5ac4dd8b2fa?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "herbicides",
@@ -16,7 +16,7 @@ const categories = [
     description: "Selective weed control for healthier yields.",
     icon: Skull,
     color: "bg-amber-50 text-amber-600",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad576?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1500595046891-05820e72135c?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "fungicides",
@@ -67,11 +67,14 @@ export function ProductCategoryGrid() {
               className="group relative h-[200px] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-500"
             >
               {/* Background Image */}
-              <div className="absolute inset-0">
+              <div className="absolute inset-0 bg-gray-200">
                 <img 
                   src={category.image} 
                   alt={category.title} 
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  onError={(e) => {
+                    e.currentTarget.style.backgroundColor = '#d1d5db';
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
               </div>
