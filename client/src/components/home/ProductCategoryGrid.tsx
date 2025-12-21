@@ -16,7 +16,7 @@ const categories = [
     description: "Selective weed control for healthier yields.",
     icon: Skull,
     color: "bg-amber-50 text-amber-600",
-    image: "https://images.unsplash.com/photo-1500595046891-05820e72135c?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: "fungicides",
@@ -72,9 +72,7 @@ export function ProductCategoryGrid() {
                   src={category.image} 
                   alt={category.title} 
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  onError={(e) => {
-                    e.currentTarget.style.backgroundColor = '#d1d5db';
-                  }}
+                  loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
               </div>
