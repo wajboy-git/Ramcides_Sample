@@ -27,7 +27,7 @@ export function FloatingBanner() {
           </button>
 
           <Link href="/events/cac-2026" className="block">
-            <div className="aspect-square overflow-hidden bg-gradient-to-br from-accent/10 to-accent/5 flex items-center justify-center">
+          <div className="aspect-square overflow-hidden bg-gradient-to-br from-accent/10 to-accent/5 flex items-center justify-center">
               <img 
                 src={cacLogoImg} 
                 alt="CAC 2026 Shanghai" 
