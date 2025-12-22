@@ -112,7 +112,7 @@ export function Hero() {
           animate={{ opacity: 1, x: 0, y: 0 }}
           exit={{ opacity: 0, x: 50 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="absolute right-4 top-4 md:right-8 md:top-4 z-20"
+          className="absolute right-[calc(1rem-25px)] top-4 md:right-[calc(2rem-25px)] md:top-4 z-20"
         >
           <Link href="/events/cac-2026" className="block relative group">
             <div className="bg-white/70 backdrop-blur-md rounded-lg shadow-lg border border-white/20 hover:shadow-xl transition-all overflow-hidden hover:bg-white/80 p-3">
