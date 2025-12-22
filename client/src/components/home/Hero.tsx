@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import heroBg from "@assets/generated_images/lush_green_agricultural_fields_under_golden_sunlight.png";
 import labImg from "@assets/generated_images/modern_agricultural_research_laboratory.png";
 import farmerImg from "@assets/generated_images/happy_farmer_in_field_with_technology.png";
 import sustainImg from "@assets/generated_images/sustainable_farming_close_up.png";
 import jubileeLogo from "@assets/image_1766249705683.png";
+import cacLogo from "@assets/image_1766330353294.png";
 
 const carouselImages = [
   { src: heroBg, title: "Flourishing Agriculture" },
@@ -18,6 +20,7 @@ const carouselImages = [
 export function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [autoplay, setAutoplay] = useState(true);
+  const [cacVisible, setCacVisible] = useState(true);
 
   useEffect(() => {
     if (!autoplay) return;
@@ -101,6 +104,47 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* CAC 2026 Banner - Top Right */}
+      {cacVisible && (
+        <motion.div 
+          initial={{ opacity: 0, x: 50, y: -30 }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          exit={{ opacity: 0, x: 50 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="absolute right-4 top-24 md:right-8 md:top-28 z-20"
+        >
+          <Link href="/events/cac-2026" className="block relative group">
+            <div className="bg-white/70 backdrop-blur-md rounded-lg shadow-lg border border-white/20 hover:shadow-xl transition-all overflow-hidden hover:bg-white/80 p-3">
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCacVisible(false);
+                }}
+                className="absolute top-1 right-1 hover:bg-gray-200/50 p-1 rounded-full transition-colors z-10 opacity-0 group-hover:opacity-100"
+              >
+                <X size={14} className="text-gray-600" />
+              </button>
+
+              <div className="text-xs font-semibold text-gray-700 mb-1.5 whitespace-nowrap">
+                Visit at
+              </div>
+              
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <img 
+                  src={cacLogo} 
+                  alt="CAC 2026" 
+                  className="h-6 w-auto object-contain"
+                />
+              </div>
+
+              <p className="text-xs text-gray-600 font-medium">
+                Mar 17-19, 2026
+              </p>
+            </div>
+          </Link>
+        </motion.div>
+      )}
 
       {/* 50 Years Golden Jubilee Emblem - Bottom Right */}
       <motion.div 
