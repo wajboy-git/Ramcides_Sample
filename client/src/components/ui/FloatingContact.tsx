@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, MessageCircle, Instagram, Facebook, X } from "lucide-react";
+import { Phone, MessageCircle, Instagram, Facebook, X as XIcon, Youtube } from "lucide-react";
 import { useState } from "react";
 
 export function FloatingContact() {
@@ -33,6 +33,20 @@ export function FloatingContact() {
       color: "bg-blue-600 hover:bg-blue-700",
       label: "Facebook",
       action: () => window.open("https://facebook.com/ramcides")
+    },
+    {
+      id: "x",
+      icon: <XIcon size={24} />,
+      color: "bg-black hover:bg-gray-900",
+      label: "X",
+      action: () => window.open("https://x.com/ramcides")
+    },
+    {
+      id: "youtube",
+      icon: <Youtube size={24} />,
+      color: "bg-red-600 hover:bg-red-700",
+      label: "YouTube",
+      action: () => window.open("https://youtube.com/@ramcides")
     }
   ];
 
@@ -76,7 +90,7 @@ export function FloatingContact() {
             isOpen ? "bg-red-500 hover:bg-red-600" : "bg-blue-600 hover:bg-blue-700"
           }`}
         >
-          {isOpen ? <X size={24} /> : <Phone size={24} />}
+          {isOpen ? <XIcon size={24} /> : <Phone size={24} />}
         </motion.button>
       </div>
     </AnimatePresence>
