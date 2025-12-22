@@ -2,6 +2,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MessageCircle, Instagram, Facebook, X as XIcon, Youtube } from "lucide-react";
 import { useState } from "react";
 
+const XLogo = () => (
+  <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.6l-5.17-6.763-5.91 6.763h-3.308l7.73-8.835L.424 2.25h6.7l4.68 6.19L17.62 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
+
 export function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -36,7 +42,7 @@ export function FloatingContact() {
     },
     {
       id: "x",
-      icon: <XIcon size={24} />,
+      icon: <XLogo />,
       color: "bg-black hover:bg-gray-900",
       label: "X",
       action: () => window.open("https://x.com/ramcides")
