@@ -1,8 +1,21 @@
 import { Link } from "wouter";
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Linkedin, Instagram, Mail, Phone, MapPin, Youtube } from "lucide-react";
 import logoImg from "@assets/image_1766249418919.png";
 
+const XLogo = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-[18px] h-[18px]">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.6l-5.17-6.763-5.91 6.763h-3.308l7.73-8.835L.424 2.25h6.7l4.68 6.19L17.62 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
+
 export function Footer() {
+  const socialLinks = [
+    { id: "facebook", icon: <Facebook size={18} />, href: "https://facebook.com/ramcides", label: "Facebook" },
+    { id: "x", icon: <XLogo />, href: "https://x.com/ramcides", label: "X" },
+    { id: "instagram", icon: <Instagram size={18} />, href: "https://instagram.com/ramcides", label: "Instagram" },
+    { id: "youtube", icon: <Youtube size={18} />, href: "https://youtube.com/@ramcides", label: "YouTube" },
+  ];
+
   return (
     <footer className="bg-slate-900 text-white pt-16 pb-8">
       <div className="container mx-auto px-4 md:px-6">
@@ -16,18 +29,18 @@ export function Footer() {
               Empowering farmers with 50 years of scientific innovation. We provide sustainable crop solutions for a better tomorrow.
             </p>
             <div className="flex gap-4">
-              <a href="#" className="bg-white/10 hover:bg-accent hover:text-white transition-colors p-2 rounded-full">
-                <Facebook size={18} />
-              </a>
-              <a href="#" className="bg-white/10 hover:bg-accent hover:text-white transition-colors p-2 rounded-full">
-                <Twitter size={18} />
-              </a>
-              <a href="#" className="bg-white/10 hover:bg-accent hover:text-white transition-colors p-2 rounded-full">
-                <Linkedin size={18} />
-              </a>
-              <a href="#" className="bg-white/10 hover:bg-accent hover:text-white transition-colors p-2 rounded-full">
-                <Instagram size={18} />
-              </a>
+              {socialLinks.map((link) => (
+                <a 
+                  key={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-white/10 hover:bg-accent hover:text-white transition-colors p-2 rounded-full"
+                  title={link.label}
+                >
+                  {link.icon}
+                </a>
+              ))}
             </div>
           </div>
 
