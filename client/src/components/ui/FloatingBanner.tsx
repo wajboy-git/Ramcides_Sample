@@ -33,18 +33,16 @@ export function FloatingBanner() {
             <div className="text-xs font-semibold text-gray-700 mb-1.5 whitespace-nowrap">
               Visit at
             </div>
-            
+
             <div className="flex items-center gap-1.5 mb-1.5">
-              <img 
-                src={cacLogo} 
-                alt="CAC 2026" 
+              <img
+                src={cacLogo}
+                alt="CAC 2026"
                 className="h-6 w-auto object-contain"
               />
             </div>
 
-            <p className="text-xs text-gray-600 font-medium">
-              Mar 17-19, 2026
-            </p>
+            <p className="text-xs text-gray-600 font-medium">Mar 17-19, 2026</p>
           </div>
         </Link>
       </motion.div>
